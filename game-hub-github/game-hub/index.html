@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="مكتبة ألعابك في مكان واحد">
+  <title>Game Hub | مكتبة الألعاب</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">🎮</span> Game Hub</a>
+    <nav><a href="#games">الألعاب</a><a href="#about">عن المكتبة</a></nav>
+    <button class="add-button" id="openAdd">＋ أضف لعبة</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">مكتبتك • عالمك • لعبك</p>
+        <h1>كل ألعابك،<br><span>في مكان واحد.</span></h1>
+        <p class="hero-text">اجمع ألعابك المفضلة ورتّبها وافتحها بسهولة. ابدأ بإضافة ألعابك إلى مكتبتك.</p>
+        <a class="primary-link" href="#games">استكشف المكتبة <span>←</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="big-controller">🎮</div><span class="pixel p1">✦</span><span class="pixel p2">＋</span><span class="pixel p3">●</span>
+      </div>
+    </section>
+
+    <section class="library" id="games">
+      <div class="section-heading">
+        <div><p class="eyebrow">مجموعتك الخاصة</p><h2>مكتبة الألعاب</h2></div>
+        <span class="game-count" id="gameCount">0 لعبة</span>
+      </div>
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="ابحث عن لعبة..."></label>
+        <select id="categoryFilter" aria-label="تصفية حسب التصنيف">
+          <option value="all">كل التصنيفات</option>
+          <option value="مغامرات">مغامرات</option><option value="سباق">سباق</option>
+          <option value="رياضة">رياضة</option><option value="أكشن">أكشن</option>
+          <option value="أخرى">أخرى</option>
+        </select>
+      </div>
+      <div class="game-grid" id="gameGrid"></div>
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">🕹️</div><h3>مكتبتك تنتظرك!</h3>
+        <p>ما أضفت أي لعبة حتى الآن. اضغط «أضف لعبة» وابدأ بتكوين مجموعتك.</p>
+        <button class="add-button" id="emptyAdd">＋ أضف أول لعبة</button>
+      </div>
+    </section>
+
+    <section class="about" id="about"><span>✦</span><div><h2>مساحة تجمع ألعابك</h2><p>أضف ألعاب الكمبيوتر والبلايستيشن والجوال، وضع رابط تشغيل أو صفحة كل لعبة.</p></div></section>
+  </main>
+
+  <footer><span>GAME HUB</span><span>صُنع لعشّاق الألعاب 🎮</span></footer>
+
+  <dialog id="addDialog">
+    <form id="gameForm">
+      <div class="dialog-head"><div><p class="eyebrow">وسّع مجموعتك</p><h2>إضافة لعبة جديدة</h2></div><button type="button" class="close-button" id="closeDialog" aria-label="إغلاق">×</button></div>
+      <label>اسم اللعبة<input name="name" required maxlength="60" placeholder="مثال: Horizon Chase Turbo"></label>
+      <label>التصنيف<select name="category"><option>أخرى</option><option>مغامرات</option><option>سباق</option><option>رياضة</option><option>أكشن</option></select></label>
+      <label>رابط صورة اللعبة (اختياري)<input name="image" type="url" placeholder="https://..."></label>
+      <label>رابط اللعبة أو صفحة التحميل (اختياري)<input name="url" type="url" placeholder="https://..."></label>
+      <label>وصف قصير (اختياري)<textarea name="description" rows="2" maxlength="140" placeholder="اكتب نبذة بسيطة عن اللعبة"></textarea></label>
+      <button class="submit-button" type="submit">حفظ اللعبة</button>
+      <p class="form-note">تُحفظ الألعاب في هذا المتصفح على جهازك.</p>
+    </form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
