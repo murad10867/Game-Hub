@@ -5,13 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="مكتبة ألعابك في مكان واحد">
   <title>Game Hub | مكتبة الألعاب</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#"><span class="brand-icon">🎮</span> Game Hub</a>
     <nav><a href="#games">الألعاب</a><a href="#about">عن المكتبة</a></nav>
-    <button class="add-button" id="openAdd">＋ أضف لعبة</button>
+    <div class="topbar-actions">
+      <button class="add-button" id="openAdd" hidden>＋ أضف لعبة</button>
+      <button class="login-button" id="loginButton">تسجيل الدخول</button>
+    </div>
   </header>
 
   <main>
@@ -46,7 +49,7 @@
       <div class="empty-state" id="emptyState">
         <div class="empty-icon">🕹️</div><h3>مكتبتك تنتظرك!</h3>
         <p>ما أضفت أي لعبة حتى الآن. اضغط «أضف لعبة» وابدأ بتكوين مجموعتك.</p>
-        <button class="add-button" id="emptyAdd">＋ أضف أول لعبة</button>
+        <button class="add-button" id="emptyAdd" hidden>＋ أضف أول لعبة</button>
       </div>
     </section>
 
@@ -67,6 +70,16 @@
       <p class="form-note">تُحفظ الألعاب في هذا المتصفح على جهازك.</p>
     </form>
   </dialog>
-  <script src="script.js"></script>
+
+  <dialog id="loginDialog">
+    <form id="loginForm">
+      <div class="dialog-head"><div><p class="eyebrow">لصاحب المكتبة</p><h2>تسجيل الدخول</h2></div><button type="button" class="close-button" id="closeLogin" aria-label="إغلاق">×</button></div>
+      <label>كلمة المرور<input name="password" type="password" dir="ltr" required autofocus autocomplete="current-password"></label>
+      <p class="form-error" id="loginError" role="alert" hidden>كلمة المرور غير صحيحة، حاول مرة أخرى.</p>
+      <button class="submit-button" type="submit">دخول</button>
+      <p class="form-note">الدخول اختياري، وتقدر تتصفح المكتبة بدونه.</p>
+    </form>
+  </dialog>
+  <script src="script.js?v=2"></script>
 </body>
 </html>
