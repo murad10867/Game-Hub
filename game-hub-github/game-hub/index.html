@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="مكتبة ألعابك في مكان واحد">
   <title>Game Hub | مكتبة الألعاب</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <header class="topbar">
@@ -63,7 +63,11 @@
       <div class="dialog-head"><div><p class="eyebrow">وسّع مجموعتك</p><h2>إضافة لعبة جديدة</h2></div><button type="button" class="close-button" id="closeDialog" aria-label="إغلاق">×</button></div>
       <label>اسم اللعبة<input name="name" required maxlength="60" placeholder="مثال: Horizon Chase Turbo"></label>
       <label>التصنيف<select name="category"><option>أخرى</option><option>مغامرات</option><option>سباق</option><option>رياضة</option><option>أكشن</option></select></label>
-      <label>رابط صورة اللعبة (اختياري)<input name="image" type="url" placeholder="https://..."></label>
+      <div class="image-field">
+        <span>صورة اللعبة (اختياري)</span>
+        <label class="image-drop"><input type="file" id="imageInput" accept="image/*" aria-label="صورة اللعبة"><img id="imagePreview" alt="معاينة الصورة" hidden><span id="imageHint">اختر صورة من جهازك أو الصقها هنا</span></label>
+        <button type="button" class="image-remove" id="imageRemove" hidden>إزالة الصورة</button>
+      </div>
       <label>رابط اللعبة أو صفحة التحميل (اختياري)<input name="url" type="url" placeholder="https://..."></label>
       <label>وصف قصير (اختياري)<textarea name="description" rows="2" maxlength="140" placeholder="اكتب نبذة بسيطة عن اللعبة"></textarea></label>
       <p class="form-error" id="addError" role="alert" hidden></p>
@@ -98,6 +102,6 @@
     </form>
   </dialog>
   <p class="notice" id="notice" role="status" hidden></p>
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
