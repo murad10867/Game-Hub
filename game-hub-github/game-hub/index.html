@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="مكتبة ألعابك في مكان واحد">
   <title>Game Hub | مكتبة الألعاب</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <header class="topbar">
@@ -66,8 +66,9 @@
       <label>رابط صورة اللعبة (اختياري)<input name="image" type="url" placeholder="https://..."></label>
       <label>رابط اللعبة أو صفحة التحميل (اختياري)<input name="url" type="url" placeholder="https://..."></label>
       <label>وصف قصير (اختياري)<textarea name="description" rows="2" maxlength="140" placeholder="اكتب نبذة بسيطة عن اللعبة"></textarea></label>
-      <button class="submit-button" type="submit">حفظ اللعبة</button>
-      <p class="form-note">تُحفظ الألعاب في هذا المتصفح على جهازك.</p>
+      <p class="form-error" id="addError" role="alert" hidden></p>
+      <button class="submit-button" type="submit">نشر اللعبة</button>
+      <p class="form-note">تظهر اللعبة لكل زوار الموقع خلال دقيقة أو دقيقتين.</p>
     </form>
   </dialog>
 
@@ -80,6 +81,23 @@
       <p class="form-note">الدخول اختياري، وتقدر تتصفح المكتبة بدونه.</p>
     </form>
   </dialog>
-  <script src="script.js?v=2"></script>
+
+  <dialog id="keyDialog">
+    <form id="keyForm">
+      <div class="dialog-head"><div><p class="eyebrow">مرة واحدة على هذا الجهاز</p><h2>ربط النشر بحسابك</h2></div><button type="button" class="close-button" id="closeKey" aria-label="إغلاق">×</button></div>
+      <p class="dialog-text">لتظهر ألعابك لكل الزوار، يحتاج الموقع إلى مفتاح من حسابك في GitHub يحفظ به قائمة الألعاب في مستودعك.</p>
+      <ol class="key-steps">
+        <li><a href="https://github.com/settings/personal-access-tokens/new?name=Game+Hub&amp;description=Saves+the+games+list+from+the+site&amp;target_name=murad10867&amp;expires_in=366&amp;contents=write" target="_blank" rel="noopener">افتح صفحة إنشاء المفتاح ↗</a></li>
+        <li>تحت <bdi>Repository access</bdi> اختر <bdi>Only select repositories</bdi>، ثم اختر <bdi>Game-Hub</bdi>.</li>
+        <li>اضغط <bdi>Generate token</bdi> في آخر الصفحة، ثم انسخ المفتاح.</li>
+      </ol>
+      <label>الصق المفتاح هنا<input name="key" type="password" dir="ltr" required autocomplete="off" placeholder="github_pat_..."></label>
+      <p class="form-error" id="keyError" role="alert" hidden></p>
+      <button class="submit-button" type="submit">حفظ المفتاح</button>
+      <p class="form-note">يُحفظ المفتاح مشفّرًا بكلمة مرورك في هذا المتصفح فقط، وصلاحيته سنة. لا ترسله لأحد.</p>
+    </form>
+  </dialog>
+  <p class="notice" id="notice" role="status" hidden></p>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
